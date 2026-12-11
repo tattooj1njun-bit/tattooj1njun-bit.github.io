@@ -1,3 +1,4 @@
+import { usesCompactDeviceLayout } from "../device-layout.mjs";
 import { projects } from "./projects-data.mjs";
 import { projectPages } from "./project-pages.mjs";
 
@@ -238,23 +239,22 @@ function buildPageNavigator() {
     ["联系", "#footer"],
   ];
   for (const [label, href] of destinations) links.append(link(label, href));
-  const compactLocator = matchMedia("(max-width: 1180px), (max-width: 1366px) and (pointer: coarse)");
   let hoverTimer;
   let hovered = false;
   panel.addEventListener("pointerenter", (event) => {
-    if (event.pointerType !== "mouse" || compactLocator.matches) return;
+    if (event.pointerType !== "mouse" || usesCompactDeviceLayout()) return;
     clearTimeout(hoverTimer);
     hovered = true;
     panel.open = true;
   });
   panel.addEventListener("pointerleave", (event) => {
-    if (event.pointerType !== "mouse" || compactLocator.matches) return;
+    if (event.pointerType !== "mouse" || usesCompactDeviceLayout()) return;
     hovered = false;
     // Leave enough time to cross the gap between the badge and its menu.
     hoverTimer = setTimeout(() => { panel.open = false; }, 140);
   });
   summary.addEventListener("click", (event) => {
-    if (!compactLocator.matches && hovered && event.detail > 0 && event.pointerType !== "touch") event.preventDefault();
+    if (!usesCompactDeviceLayout() && hovered && event.detail > 0 && event.pointerType !== "touch") event.preventDefault();
   });
   document.addEventListener("pointerdown", (event) => {
     if (!panel.contains(event.target)) panel.open = false;

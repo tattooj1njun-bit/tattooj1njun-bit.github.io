@@ -456,29 +456,27 @@ a.portfolio-work-tab:focus-visible { outline: 2px solid currentColor; outline-of
   .portfolio-work-copy { order: -1; }
 }
 
-@media (max-width: 1180px), (max-width: 1366px) and (pointer: coarse) {
-  .portfolio-page-nav {
-    inset: auto 16px 16px auto;
-    transform: none;
-    width: auto;
-    border: 0;
-    border-radius: 7px;
-    background: #f8e376;
-    color: #141414;
-    box-shadow: 0 4px 18px #0005;
-    font: 700 14px/1.45 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
-  }
-  .portfolio-page-nav summary {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    padding: 7px 10px;
-  }
-  .portfolio-page-stage { writing-mode: horizontal-tb; min-height: 0; }
-  .portfolio-page-percent { font-size: 12px; }
-  .portfolio-page-nav progress { display: none; }
-  .portfolio-page-nav nav {
-    inset: auto 0 calc(100% + 6px) auto;
-    border-radius: 7px;
-  }
+:where(html[data-compact-locator]) .portfolio-page-nav {
+  inset: auto 16px 16px auto;
+  transform: none;
+  width: auto;
+  border: 0;
+  border-radius: 7px;
+  background: #f8e376;
+  color: #141414;
+  box-shadow: 0 4px 18px #0005;
+  font: 700 14px/1.45 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+}
+:where(html[data-compact-locator]) .portfolio-page-nav summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+}
+:where(html[data-compact-locator]) .portfolio-page-stage { writing-mode: horizontal-tb; min-height: 0; }
+:where(html[data-compact-locator]) .portfolio-page-percent { font-size: 12px; }
+:where(html[data-compact-locator]) .portfolio-page-nav progress { display: none; }
+:where(html[data-compact-locator]) .portfolio-page-nav nav {
+  inset: auto 0 calc(100% + 6px) auto;
+  border-radius: 7px;
 }

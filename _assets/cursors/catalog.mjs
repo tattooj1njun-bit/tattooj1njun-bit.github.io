@@ -24,7 +24,7 @@ export const presets = [
   { id: "gold-coin-liquid", name: "金币 · 液态金属", detail: "静止为金币，移动时呈液态金属", engine: "metaballs" },
   { id: "native", name: "系统指针", detail: "使用系统默认光标", engine: null },
 ];
-export const defaultPreset = "diagonal";
+export const defaultPreset = "compact-fluid-ripple";
 export const preferenceKey = "portfolio.cursor.preset";
 export const dayPreferenceKey = "portfolio.cursor.preset.day";
 export const changeEvent = "portfolio:cursor";

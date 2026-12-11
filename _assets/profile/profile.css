@@ -1,0 +1,217 @@
+#main #about.framer-127qouy:has(> .portfolio-profile) {
+  --profile-card-width: min(808px, 100%);
+  --profile-safe-inset: clamp(14px, 3.5vw, 36px);
+}
+
+.portfolio-profile,
+.profile-resume-drawer { margin-inline: auto; }
+
+#main #about.framer-127qouy:has(> .portfolio-profile) > :not(.portfolio-profile, .profile-resume-drawer) {
+  display: none !important;
+}
+
+.portfolio-profile {
+  --rule: 1px dotted #27251b66;
+  position: relative;
+  width: var(--profile-card-width);
+  display: grid;
+  grid-template-columns: minmax(0, min(26%, 187px)) minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  padding-inline: var(--profile-safe-inset);
+  min-height: min(480px, 65vw);
+  container-type: inline-size;
+  background: #ffe430;
+  color: #222;
+  border-radius: 6px;
+  font-family: "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  text-align: left;
+}
+
+.profile-card-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  cursor: pointer;
+}
+.profile-card-link:focus-visible { outline: 2px solid #222; outline-offset: -4px; }
+#main[data-portfolio-editing] .profile-card-link { display: none; }
+
+.portfolio-profile :is(p, h2) { margin: 0; }
+.profile-binding {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--profile-safe-inset);
+  background: radial-gradient(circle at center, #222 0 3px, transparent 3.5px) center top / 100% 23% repeat-y;
+}
+.profile-index,
+.profile-label,
+.profile-index-footer,
+.profile-footer {
+  min-height: 34px;
+  padding: 7px 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 500 clamp(8px, .95cqw, 10px)/1.3 "IBM Plex Mono", ui-monospace, monospace;
+}
+.profile-index,
+.profile-photo,
+.profile-index-footer { border-inline: var(--rule); }
+.profile-label,
+.profile-copy,
+.profile-footer { border-inline-end: var(--rule); }
+.profile-index,
+.profile-label { border-bottom: var(--rule); }
+.profile-footer,
+.profile-index-footer { border-top: var(--rule); }
+.profile-index-footer { justify-content: center; }
+
+.profile-photo {
+  position: relative;
+  overflow: hidden;
+}
+.profile-photo img {
+  position: absolute;
+  inset: clamp(8px, 1.8cqw, 18px) 6%;
+  display: block;
+  width: 88%;
+  height: calc(100% - 2 * clamp(8px, 1.8cqw, 18px));
+  object-fit: contain;
+  transform: scaleX(-1);
+}
+.profile-copy { display: flex; flex-direction: column; }
+.profile-intro { padding: clamp(14px, 2.2cqw, 25px) clamp(10px, 1.8cqw, 20px); }
+.profile-intro h2 {
+  font: 500 clamp(42px, 8.5cqw, 79px)/1.06 "Songti SC", "Noto Serif SC", serif;
+  letter-spacing: -.035em;
+}
+.profile-intro p {
+  margin-top: .65em;
+  font-family: "Songti SC", "Noto Serif SC", serif;
+  font-size: clamp(13px, 2.5cqw, 18.3px);
+}
+.profile-disciplines {
+  min-height: clamp(42px, 7cqw, 65px);
+  display: grid;
+  align-content: center;
+  gap: 5px;
+  padding: 8px clamp(10px, 1.8cqw, 20px);
+  border-block: var(--rule);
+}
+.profile-discipline {
+  font: 600 clamp(12px, 2cqw, 20px)/1.5 "Songti SC", "Noto Serif SC", serif;
+}
+.profile-summary {
+  flex: 1;
+  display: grid;
+  align-content: start;
+  gap: .45em;
+  padding: clamp(12px, 1.8cqw, 20px) clamp(10px, 1.8cqw, 20px);
+  font-size: clamp(12px, 1.59cqw, 16px);
+  line-height: 1.65;
+}
+
+.profile-experience-title {
+  font-size: clamp(16px, 2.4cqw, 23px);
+  font-weight: 650;
+}
+.profile-experience-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: 8px;
+  align-items: baseline;
+}
+.profile-experience-row > :last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.profile-footer { gap: 8px; }
+.profile-footer > :last-child { text-align: right; }
+
+@media (max-width: 620px) {
+  #main #about.framer-127qouy:has(> .portfolio-profile) { height: auto; padding: 36px 16px; }
+  .portfolio-profile { grid-template-columns: minmax(0, 31fr) minmax(0, 69fr); }
+  .profile-binding { background-size: 100% 26%; }
+  .profile-index, .profile-label, .profile-index-footer, .profile-footer { padding-inline: 5px; }
+  .profile-intro h2 { font-size: clamp(28px, 9.3cqw, 42px); }
+  .profile-experience-row > :last-child { font-size: 10px; }
+}
+
+
+#main #about.framer-127qouy:has(> .profile-resume-drawer) {
+  flex-direction: column;
+  height: auto;
+  min-height: 100vh;
+  gap: 0;
+  padding: clamp(36px, 6vw, 88px) clamp(16px, 4vw, 48px);
+}
+
+.profile-resume-drawer {
+  display: grid;
+  width: var(--profile-card-width);
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 650ms cubic-bezier(.22, 1, .36, 1), opacity 380ms ease;
+}
+.profile-resume-drawer:focus-within {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+@media (hover: hover) {
+  .portfolio-profile:hover + .profile-resume-drawer,
+  .profile-resume-drawer:hover {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
+.profile-resume-fold { min-height: 0; overflow: hidden; }
+.profile-resume-card {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: clamp(100px, 12vw, 156px);
+  border-radius: 0 0 6px 6px;
+  padding-inline: var(--profile-safe-inset);
+  color: #eee;
+  background: radial-gradient(circle, #141414 0 3px, transparent 3.5px) left top / var(--profile-safe-inset) 33.333% repeat-y #242424;
+  text-decoration: none;
+}
+.profile-resume-card:focus-visible { outline: 2px solid #ffe430; outline-offset: -4px; }
+.profile-resume-title {
+  display: grid;
+  grid-auto-flow: column;
+  place-content: center;
+  align-items: baseline;
+  gap: .55em;
+  border-inline: 1px dotted #ffffff44;
+  font: 500 clamp(20px, 3.4vw, 34px)/1.2 "Songti SC", "Noto Serif SC", serif;
+}
+.profile-resume-card:hover .profile-resume-title { color: #ffe430; }
+.profile-resume-footer {
+  border: 1px dotted #ffffff44;
+  border-bottom: 0;
+  padding: 8px;
+  text-align: center;
+  font: 10px/1.3 "IBM Plex Mono", ui-monospace, monospace;
+  color: #bbb;
+}
+@media (prefers-reduced-motion: reduce) {
+  .profile-resume-drawer { transition: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #main:not([data-portfolio-editing]) .profile-summary.is-in-view .profile-experience-row > :first-child {
+    transform-origin: left center;
+    animation: profile-experience-bounce 860ms ease-in-out var(--experience-delay, 0ms) infinite;
+  }
+  .profile-experience-row:nth-of-type(2) { --experience-delay: 105ms; }
+  .profile-experience-row:nth-of-type(3) { --experience-delay: 210ms; }
+  .profile-experience-row:nth-of-type(4) { --experience-delay: 315ms; }
+}
+
+@keyframes profile-experience-bounce {
+  0%, 56%, 100% { transform: none; }
+  21% { transform: translateY(-4px) scale(1.09); }
+  39% { transform: translateY(1px) scale(.99); }
+}

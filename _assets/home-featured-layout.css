@@ -1,0 +1,19 @@
+#main [data-framer-name="Featured Works"] :is(
+  [data-framer-name="Work 1"] .framer-2mbu5q > .framer-123p25k,
+  [data-framer-name="Work 2"] .framer-6suhcd > .framer-z97sdp,
+  [data-framer-name="Work 3"] .framer-gjg58l > .framer-16uulya
+) {
+  display: none !important;
+}
+
+@media (min-width: 1280px) {
+  #main [data-framer-name="Featured Works"] :is(
+    [data-framer-name="Work 1"] .framer-2mbu5q > .framer-1vpydud,
+    [data-framer-name="Work 2"] .framer-6suhcd > .framer-1d5pqgn,
+    [data-framer-name="Work 3"] .framer-gjg58l > .framer-2rq3t3
+  ) {
+    /* The lead image takes the combined width of the former image columns. */
+    flex-grow: 3;
+    min-width: 0;
+  }
+}

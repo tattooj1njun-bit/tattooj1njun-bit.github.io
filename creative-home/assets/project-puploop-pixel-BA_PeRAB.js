@@ -1,0 +1,1 @@
+const e=""+new URL("project-eat-first-scene-CztxDemH.png",import.meta.url).href,r=""+new URL("project-about-me-BDgrmCmq.png",import.meta.url).href,t=""+new URL("project-puploop-pixel-DxCuwI6O.png",import.meta.url).href;export{r as a,e,t as p};

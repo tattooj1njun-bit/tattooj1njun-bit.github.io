@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <link rel="stylesheet" href="/_assets/hero-hover-navigation.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>文件夹版创意首页</title>
+  <link rel="stylesheet" href="/creative-home/assets/folder-home-DxSqghLx.css">
+  <link rel="stylesheet" href="/creative-home/assets/styles-lN44p5Gi.css">
+  <link rel="stylesheet" href="/creative-home/assets/project-room-clean-BrzDFMDY.css">
+  <style>
+    :root { --countdown-track: rgb(35 35 35 / 20%); }
+    html, body { margin: 0; overflow: hidden; }
+    #folder-root > main > :not(.folder-home-page) { display: none; }
+    #intro .folder-card-project-cover .folder-card-text { display: none; }
+    #intro .folder-card-project-cover > .folder-card-badge {
+      inset: auto auto calc(100% + 8px) 50%;
+      translate: -50% 0;
+      max-width: calc(100% - 12px);
+      padding-block: 2px 0;
+      white-space: nowrap;
+    }
+    #intro { --folder-card-width: clamp(80px, 29vw, 176px); }
+    #intro .folder-card-project-cover { border-radius: 14px; }
+    #intro .folder-card-project-cover .folder-card-surface {
+      background: linear-gradient(155deg, var(--card-color), #fff 140%);
+      box-shadow: none;
+    }
+    #intro .folder-card-project-cover .folder-card-surface img {
+      object-fit: cover;
+      object-position: center;
+    }
+    #intro .folder-card-project-cover img[src*="/assets/cover-"] {
+      object-fit: fill;
+      transform: scaleX(1.075) skewX(4.57deg);
+    }
+    #intro .folder-card-surface:has(img[src$="/cover-night-cat.png"]) {
+      background: linear-gradient(180deg, #c0aaf1, #efe6fc);
+    }
+    #intro .folder-card-project-cover img[src$="/cover-night-cat.png"] {
+      transform: scaleX(.99) skewX(4.57deg);
+      transform-origin: right center;
+      mask-image: linear-gradient(to right, transparent, #000 7%);
+    }
+    #intro .folder-card-surface:has(img[src$="/cover-tomato.png"]) {
+      background: linear-gradient(180deg, #fff374, #fffef7 78%, #fff);
+    }
+    #intro .folder-card-project-cover img[src$="/cover-tomato.png"] {
+      transform: scaleX(.99) skewX(4.57deg);
+      mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+    }
+    @media (min-width: 760px) and (min-height: 580px) {
+      #intro .folder-stage { scale: 1.10; }
+    }
+    #intro .folder-front > .folder-sticker { display: none; }
+    #intro .folder-front > :is(.folder-toast-sticker, .folder-original-sticker) { left: 42px; }
+    #intro .folder-front > .folder-toast-sticker {
+      display: block;
+      aspect-ratio: 1209 / 1300;
+    }
+    #intro .folder-front > .folder-original-sticker {
+      display: block;
+      visibility: hidden;
+    }
+    #intro .folder-front > .folder-sticker-idea { display: block; }
+    #intro .folder-toast-sticker::before {
+      inset: -5px -5px auto;
+      aspect-ratio: 1;
+    }
+    #intro .folder-toast-disc {
+      position: absolute;
+      top: 2%;
+      left: 2.5%;
+      width: 95%;
+      aspect-ratio: 1;
+      z-index: 1;
+      border-radius: 50%;
+      background: #fdd200;
+      box-shadow: 1px 2px 2px #0f172a35;
+    }
+    #intro .folder-toast-disc::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 50%;
+      background: conic-gradient(
+        transparent 80deg, #211b13 80deg 100deg, transparent 100deg 260deg,
+        #211b13 260deg 280deg, transparent 280deg
+      );
+      mask: radial-gradient(farthest-side, transparent calc(100% - 1px), #000 calc(100% - .6px));
+      pointer-events: none;
+    }
+    #intro .folder-toast-glass {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      rotate: -18deg;
+      transform-origin: 50% 46%;
+    }
+    #intro .folder-toast-sticker .folder-eye-art {
+      z-index: 2;
+      mask: url("/creative-home/design-portfolio-sticker-glass-no-mouth.png") center / contain no-repeat;
+    }
+    #intro .folder-toast-sticker .folder-googly-eye { width: 22%; }
+    #intro .folder-toast-sticker .folder-googly-eye-left { left: 26%; top: 36.5%; }
+    #intro .folder-toast-sticker .folder-googly-eye-right { left: 49%; top: 43.5%; }
+    #intro .folder-toast-letter {
+      position: absolute;
+      inset: 46% auto auto 50%;
+      z-index: 2;
+      translate: -50% -50%;
+      transform: rotate(var(--letter-angle)) translateY(var(--letter-radius));
+      color: #141414;
+      font: 900 5.3px/1 "Arial Black", Arial, sans-serif;
+      -webkit-text-stroke: .12px currentColor;
+    }
+    #intro .folder-sticker-jxj {
+      top: 16px;
+      right: 26px;
+      display: flex;
+      align-items: center;
+      color: #141414;
+      white-space: nowrap;
+      --sticker-rotate: -7deg;
+      font-family: Impact, "Arial Black", sans-serif;
+    }
+    #intro .folder-sticker-jxj-disc {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      width: 47px;
+      aspect-ratio: 1;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      background: #ffd21f;
+      color: #171717;
+      font-size: 19px;
+      line-height: 1;
+    }
+    #intro .folder-sticker-jxj-disc::before,
+    #intro .folder-sticker-jxj-disc::after {
+      content: "";
+      position: absolute;
+      inset: 6px auto auto;
+      width: 47%;
+      height: 4px;
+      border-top: 2px solid #171717;
+      border-radius: 50%;
+    }
+    #intro .folder-sticker-jxj-disc::after {
+      inset: auto auto 6px;
+      rotate: 180deg;
+    }
+    #intro .folder-sticker-jxj-type {
+      position: absolute;
+      z-index: 0;
+      top: 50%;
+      left: 91%;
+      translate: 0 -50%;
+      padding: 6px 6px 6px 12px;
+      color: #141414;
+      white-space: nowrap;
+      font-family: Impact, "Arial Black", sans-serif;
+      border-radius: 5px;
+      background: #fff;
+      font-size: 14px;
+      line-height: .96;
+      letter-spacing: -.025em;
+    }
+    #intro :is(.folder-stage, .folder-background-word) {
+      translate: 0 calc(-1 * clamp(44px, 13svh, 132px));
+    }
+#intro .folder-back {
+  background: linear-gradient(180deg, #ffffff24, #ffffff05 50%), #efb826;
+  box-shadow: 0 18px 30px #b97c1e29, inset 0 1px #ffffff3d;
+}
+#intro .folder-front {
+  background: linear-gradient(112deg, #fff3 0, #fff3 16%, #ffffff0d 44%, #ffffff1f), #ffc42ea8;
+  filter: drop-shadow(0 10px 16px #ab731422);
+  box-shadow: inset 0 1px #ffffff57, inset 0 -15px 30px #ffffff24,
+    inset 0 0 22px #ffffff14, 0 14px 24px #c58a2821;
+}
+#intro .portfolio-folder:is(.is-open, :hover, :focus-within) .folder-front {
+  box-shadow: inset 0 1px #ffffff57, inset 0 -18px 34px #ffffff1f,
+    inset 0 0 24px #ffffff0f, 0 18px 32px #c58a2824;
+}
+#intro .portfolio-folder::after {
+  background: radial-gradient(ellipse at center, #8f5e26a3 0%, #8f5e265c 34%, #8f5e261f 66%, transparent 84%),
+    radial-gradient(ellipse at center, #efb43e47 0%, transparent 70%);
+}
+#intro .folder-title {
+  color: #593900;
+  text-shadow: 0 2px 10px #ffffff50;
+}
+#intro .folder-action-bubble {
+  margin-bottom: -12px;
+  background: radial-gradient(circle at 36% 28%, #fffffff0, #fff9e5b3 45%, #fff0c2ad), #ffffffc7;
+  box-shadow: inset 0 1px 1px #ffffffe0, inset 0 -7px 14px #9b6a1817, 0 8px 18px #79511a24;
+}
+#intro .folder-front-arrow {
+  width: 16px;
+  height: 24px;
+  color: #92600c;
+  filter: drop-shadow(0 1px 4px #85551833);
+  translate: -50% -50%;
+  transform: none;
+  animation-name: folder-down-arrow-pulse;
+}
+#intro .folder-front-arrow::before {
+  inset: 0 auto auto 50%;
+  width: 2px;
+  height: 22px;
+  translate: -50% 0;
+}
+#intro .folder-front-arrow::after {
+  inset: auto auto 3px 50%;
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateX(-50%) rotate(45deg);
+}
+@keyframes folder-down-arrow-pulse {
+  0%, 100% { opacity: .72; transform: translateY(-2px); }
+  50% { opacity: 1; transform: translateY(3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #intro .folder-front-arrow { animation: none; }
+}
+  </style>
+  <script type="importmap">
+    {"imports": {"/creative-home/assets/folder-projects.js?v=7": "/creative-home/folder-cards.mjs"}}
+  </script>
+  <script type="module" src="/creative-home/assets/folder-home-projects.js?v=7"></script>
+  <script type="module" src="/_assets/liquid-cursor.mjs?v=shared-pointer"></script>
+</head>
+<body>
+<div id="main"><div id="folder-root"></div></div><script type="module">
+  import { bindHoverNavigation } from "/_assets/hero-hover-navigation.mjs";
+  import { projects } from "/_assets/portfolio-projects/projects-data.mjs";
+
+  const root = document.getElementById("folder-root");
+  function personalizeFolder() {
+    const title = root.querySelector(".folder-title");
+    if (!title) return false;
+    const front = title.closest(".folder-front");
+    front.removeAttribute("aria-hidden");
+    if (title.textContent === "Yang mini") title.textContent = "金晓俊";
+
+    const sticker = document.createElement("span");
+    sticker.className = "folder-sticker folder-sticker-jxj";
+    sticker.innerHTML = '<span class="folder-sticker-jxj-disc">JXJ</span>';
+    front.append(sticker);
+
+    const ideaSticker = front.querySelector(".folder-sticker-idea");
+    ideaSticker.src = "/creative-home/idea-found-sticker-flat.png";
+    ideaSticker.alt = "IDEA FOUND!";
+
+    const originalSticker = front.querySelector(".folder-eye-sticker");
+    const toastSticker = originalSticker.cloneNode(false);
+    toastSticker.classList.add("folder-toast-sticker");
+    const artwork = originalSticker.querySelector(".folder-eye-art").cloneNode();
+    artwork.src = "/creative-home/design-portfolio-sticker-glass-shadow-flipped.png";
+    const disc = document.createElement("span");
+    disc.className = "folder-toast-disc";
+    const eyes = [...originalSticker.querySelectorAll(".folder-googly-eye")].map((eye) => eye.cloneNode(true));
+    const glass = document.createElement("span");
+    glass.className = "folder-toast-glass";
+    glass.append(artwork, ...eyes);
+    toastSticker.append(disc, glass);
+
+    const words = "DESIGN PORTFOLIO";
+    for (const direction of [-1, 1]) {
+      [...words].forEach((character, index) => {
+        if (character === " ") return;
+        const letter = document.createElement("span");
+        letter.className = "folder-toast-letter";
+        letter.textContent = character;
+        letter.style.setProperty("--letter-angle", `${-direction * (index - (words.length - 1) / 2) * 6.8}deg`);
+        letter.style.setProperty("--letter-radius", `${direction * 37}px`);
+        toastSticker.append(letter);
+      });
+    }
+
+    function syncPupils() {
+      for (const axis of ["x", "y"]) {
+        const property = `--eye-${axis}`;
+        toastSticker.style.setProperty(property, originalSticker.style.getPropertyValue(property));
+      }
+    }
+    syncPupils();
+    new MutationObserver(syncPupils).observe(originalSticker, { attributes: true, attributeFilter: ["style"] });
+    originalSticker.classList.add("folder-original-sticker");
+    originalSticker.before(toastSticker);
+
+    const cards = [...root.querySelectorAll(".folder-card-project-cover")];
+    const embedded = window.frameElement?.classList.contains("portfolio-alternate-hero");
+    if (embedded) {
+      for (const [index, { id }] of projects.entries()) {
+        const card = cards.find((link) => link.hash === `#project-${id}`);
+        if (card) card.href = `/#work-${index + 1}`;
+      }
+    }
+    bindHoverNavigation(cards, embedded ? window.parent : window);
+    return true;
+  }
+  if (!personalizeFolder()) {
+    const observer = new MutationObserver(() => {
+      if (personalizeFolder()) observer.disconnect();
+    });
+    observer.observe(root, { childList: true, subtree: true });
+  }
+</script></body>
+</html>

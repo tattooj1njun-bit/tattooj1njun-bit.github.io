@@ -1,0 +1,135 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: white;
+  color: #2b2b2b;
+  font: 15px/1.65 "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+}
+
+#main {
+  width: min(1440px, calc(100% - clamp(32px, 5vw, 80px)));
+  margin: auto;
+  padding-bottom: 72px;
+}
+
+.resume-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 16px;
+  border-bottom: 1px dotted #2b2b2b66;
+  font: 13px/1.4 ui-monospace, monospace;
+}
+
+.resume-nav a, .resume-header a { color: inherit; }
+.resume-nav p, .resume-sheet :is(h1, h2, h3, p, figure) { margin: 0; }
+
+.resume-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-top: clamp(20px, 4vw, 48px);
+}
+
+.resume-header p { margin-top: 6px; overflow-wrap: anywhere; }
+.resume-header p:first-of-type { font-weight: 750; }
+.resume-media { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.resume-media figure { text-align: center; font-size: 12px; }
+.resume-portrait { display: block; border-radius: 5px; width: clamp(62px, 10vw, 104px); aspect-ratio: 62 / 86; object-fit: cover; }
+
+.resume-sheet section { margin-top: clamp(35px, 7vw, 82px); }
+.resume-sheet h2 {
+  margin-bottom: 16px;
+  font: 500 clamp(26px, 5vw, 49px)/1.15 "Songti SC", "Noto Serif SC", serif;
+}
+
+.resume-columns, .resume-pair { display: grid; align-items: baseline; gap: 12px; }
+.resume-columns { grid-template-columns: minmax(110px, 1fr) minmax(0, 1.65fr) minmax(0, 1fr); }
+.resume-pair { grid-template-columns: minmax(0, 1fr) auto; }
+.resume-column-labels, .resume-row { padding-block: 10px; border-bottom: 1px dotted var(--card-rule); }
+.resume-column-labels { font-size: 13px; font-weight: 650; }
+.resume-date { font-variant-numeric: tabular-nums; }
+.resume-sheet h3 { font-size: 16px; }
+.resume-sheet article + article { margin-top: 18px; }
+
+.resume-detail {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 8px;
+  padding-inline-start: clamp(0px, 4vw, 50px);
+}
+.resume-sheet section > p + p { margin-top: 12px; }
+.resume-sheet ol { margin: 0; padding-inline-start: 1.5em; }
+.resume-sheet li + li { margin-top: 8px; }
+
+@media (max-width: 640px) {
+  .resume-header { flex-direction: column; align-items: flex-start; }
+  .resume-columns { grid-template-columns: minmax(84px, .95fr) minmax(0, 1.3fr) minmax(0, .85fr); gap: 6px; }
+  .resume-row { font-size: 13px; overflow-wrap: anywhere; }
+  .resume-sheet h3 { font-size: 14px; }
+  .resume-detail { grid-template-columns: minmax(0, 1fr); gap: 1px; padding-inline-start: 0; }
+  .resume-detail p:first-child { font-weight: 650; }
+}
+
+.resume-cover { padding: clamp(32px, 6vw, 80px) 0 clamp(20px, 3vw, 36px); }
+.resume-cover h1 {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  column-gap: .3em;
+  font: 400 clamp(56px, 10vw, 128px)/.95 Georgia, "Songti SC", serif;
+  letter-spacing: -.05em;
+}
+.resume-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-inline: clamp(8px, 1.4vw, 18px);
+}
+.resume-tabs a {
+  padding: 9px clamp(8px, 2vw, 28px);
+  border-radius: 6px 6px 0 0;
+  background: #f5f5f5;
+  color: #2b2b2b;
+  text-decoration: none;
+  font-size: clamp(12px, 2vw, 15px);
+}
+.resume-tabs a[href="#experiences"] { background: #ffe430; }
+.resume-tabs a[aria-current="true"] { font-weight: 700; }
+.resume-tabs a:hover, .resume-tabs a:focus-visible { text-decoration: underline; }
+
+.resume-card {
+  --card-rule: #2b2b2b66;
+  --card-accent: #2b2b2b;
+  position: relative;
+  padding: 0 clamp(16px, 5vw, 72px) clamp(20px, 4vw, 48px);
+  padding-inline-start: clamp(30px, 6vw, 88px);
+  border-radius: 6px;
+  background: #f5f5f5;
+  box-shadow: 0 1px 3px #0002;
+  scroll-margin-top: 16px;
+}
+.resume-sheet { display: flex; flex-direction: column; }
+.resume-card { order: 2; margin-top: clamp(20px, 3vw, 36px); }
+.resume-card.is-front { order: 1; margin-top: 0; }
+.resume-sheet:not([data-resume-ready]) #resume-panel-profile { margin-top: 0; }
+.resume-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: clamp(18px, 3.8vw, 54px);
+  border-inline-end: 1px dotted var(--card-rule);
+  background: radial-gradient(circle, var(--card-accent) 0 3px, transparent 3.5px) center top / 100% 110px repeat-y;
+  pointer-events: none;
+}
+#resume-panel-experiences { background: #ffe430; }
+.resume-sheet .resume-card-masthead {
+  padding: 12px 0;
+  border-bottom: 1px dotted var(--card-rule);
+  color: var(--card-accent);
+  font: 13px/1.3 ui-monospace, monospace;
+}
+.resume-card section { margin-top: clamp(20px, 3.5vw, 44px); }
+.resume-header h2 { margin-bottom: 10px; }

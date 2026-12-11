@@ -1,0 +1,14 @@
+#main [data-portfolio-hidden] { display: none !important; }
+.published-home-switch {
+  position: fixed;
+  inset: auto auto max(16px, env(safe-area-inset-bottom)) 16px;
+  z-index: 2147483646;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: #f8e376;
+  color: #141414;
+  font: 700 14px/1.45 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  box-shadow: 0 4px 18px #0005;
+  cursor: pointer;
+}

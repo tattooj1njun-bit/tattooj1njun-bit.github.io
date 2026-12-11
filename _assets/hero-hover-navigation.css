@@ -1,0 +1,18 @@
+.keychain-countdown {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+}
+
+.keychain-countdown::before {
+  content: "";
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: conic-gradient(#ffe437 var(--countdown-progress, 0turn), var(--countdown-track, rgb(255 255 255 / 35%)) 0);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+}

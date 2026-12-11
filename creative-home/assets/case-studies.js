@@ -48,7 +48,7 @@ export function CaseStudies() {
         jsx('div', {
           className: 'case-study-pages',
           children: caseStudyPages[project.id].map(([file, width, height, description]) => jsx('img', {
-            src: new URL('case-studies/' + project.id + '/' + file, import.meta.url).href,
+            src: new URL('/_assets/portfolio-projects/' + project.id + '/' + file, import.meta.url).href,
             width,
             height,
             alt: project.title + ' · ' + description,

@@ -24,7 +24,9 @@ function applyPublishedChanges() {
     previous?.undo();
     applied.set(key, { target, undo: editElement(target, change) });
   }
-  document.documentElement.setAttribute("data-portfolio-editor-ready", "");
+  if (!document.documentElement.hasAttribute("data-portfolio-editor-ready")) {
+    document.documentElement.setAttribute("data-portfolio-editor-ready", "");
+  }
 }
 
 function scheduleChanges() {
@@ -33,7 +35,12 @@ function scheduleChanges() {
   requestAnimationFrame(applyPublishedChanges);
 }
 
-const observer = new MutationObserver(scheduleChanges);
+const observer = new MutationObserver((records) => {
+  const hasNewTargets = records.some(({ addedNodes, removedNodes }) =>
+    [...addedNodes, ...removedNodes].some((node) =>
+      node.nodeType === Node.ELEMENT_NODE && !node.hasAttribute("data-portfolio-spacer")));
+  if (hasNewTargets) scheduleChanges();
+});
 const main = document.querySelector("#main");
 if (main && changes.length) observer.observe(main, { childList: true, subtree: true });
 

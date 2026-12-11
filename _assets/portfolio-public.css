@@ -1,7 +1,8 @@
+:root { --portfolio-bottom-control-inset: max(16px, env(safe-area-inset-bottom)); }
 #main [data-portfolio-hidden] { display: none !important; }
 .published-home-switch {
   position: fixed;
-  inset: auto auto max(16px, env(safe-area-inset-bottom)) 16px;
+  inset: auto auto var(--portfolio-bottom-control-inset) 16px;
   z-index: 2147483646;
   padding: 7px 10px;
   border: 0;

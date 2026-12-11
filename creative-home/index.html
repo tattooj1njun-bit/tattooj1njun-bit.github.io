@@ -52,6 +52,14 @@
     @media (min-width: 760px) and (min-height: 580px) {
       #intro .folder-stage { scale: 1.10; }
     }
+    @media (max-width: 600px) {
+      #intro.folder-home-page { grid-template-columns: minmax(0, 1fr); padding-inline: 0; }
+      #intro .folder-stage { width: 100%; grid-template-columns: minmax(0, 1fr); }
+      #intro .portfolio-folder { justify-self: center; }
+      #intro .folder-background-word { width: 94%; }
+    }
+    #intro .folder-front > .folder-eye-sticker:not(.folder-toast-sticker) { visibility: hidden; }
+    #intro .folder-sticker-idea:not([src$="/idea-found-sticker-flat.png"]) { visibility: hidden; }
     #intro .folder-front > .folder-sticker { display: none; }
     #intro .folder-front > :is(.folder-toast-sticker, .folder-original-sticker) { left: 42px; }
     #intro .folder-front > .folder-toast-sticker {

@@ -266,7 +266,6 @@ function buildPageNavigator() {
   });
   links.addEventListener("click", () => { panel.open = false; });
   panel.append(summary, links);
-  document.getElementById("awwwards")?.setAttribute("hidden", "");
   document.body.append(panel);
   return { stage, percentage, progress, links };
 }

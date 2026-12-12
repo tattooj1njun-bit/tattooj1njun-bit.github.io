@@ -187,6 +187,16 @@ async function copyContact(value) {
   }
 }
 
+const rollingCharacter = /[A-Za-z0-9\p{Script=Han}]/u;
+
+function rollingText(source, pool, progress) {
+  const settled = Math.floor(source.length * progress);
+  return source.map((char, index) => {
+    if (index < settled || !rollingCharacter.test(char)) return char;
+    return pool[Math.floor(Math.random() * pool.length)];
+  }).join("");
+}
+
 function createContactReveal(button, label, finalLabel) {
   const text = document.createElement("span");
   text.textContent = label;

@@ -220,8 +220,19 @@ a.portfolio-work-tab:focus-visible { outline: 2px solid currentColor; outline-of
   .portfolio-work-copy { justify-self: start; }
 }
 @media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
-  .portfolio-work-image img {
-    transform: translateY(var(--cover-offset, 0%)) scale(1.06);
+  .portfolio-work-body {
+    --cover-side: calc((100% - var(--work-gutter)) * .25 + var(--work-gutter));
+    --cover-progress: 0;
+    overflow-anchor: none;
+  }
+  .portfolio-work-copy {
+    grid-area: 1 / 1;
+    opacity: calc(1 - var(--cover-progress));
+  }
+  .portfolio-cover-stage .portfolio-work-body .portfolio-cover-slot {
+    grid-area: 1 / 1 / 2 / -1;
+    width: min(calc(100% - var(--cover-side) * (1 - var(--cover-progress))), var(--portfolio-image-max));
+    margin-inline-start: calc(var(--cover-side) * (1 - var(--cover-progress)));
   }
 }
 .portfolio-work-copy p { white-space: pre-line; }

@@ -4,7 +4,7 @@ import { projects } from "./projects-data.mjs?v=project-intros-layout";
 import { projectPages } from "./project-pages.mjs";
 
 const sectionName = '[data-framer-name="Featured Works"]';
-const styles = "/_assets/portfolio-projects/projects.css?v=project-intros-layout";
+const styles = "/_assets/portfolio-projects/projects.css?v=cover-scroll";
 let content;
 let workBar;
 let activeWork;
@@ -102,17 +102,22 @@ function updateWorkNavigation() {
     }
   }
   updatePageNavigator(readingLine, current);
-  const coverOffsets = workCards.flatMap(work => {
-    const cover = work.querySelector(".portfolio-work-image");
-    if (!coverMotion.matches) return [{ cover, offset: null }];
-    const bounds = cover.getBoundingClientRect();
-    const progress = (window.innerHeight - bounds.top) / (window.innerHeight + bounds.height);
-    if (progress < 0 || progress > 1) return [];
-    return [{ cover, offset: `${((progress - .5) * 5).toFixed(2)}%` }];
+  const coverProgress = workCards.map(work => {
+    const body = work.querySelector(".portfolio-work-body");
+    if (!coverMotion.matches) return { body, progress: null };
+    const distance = Math.max(1, window.innerHeight * .42);
+    const stageTop = body.parentElement.getBoundingClientRect().top;
+    const progress = Math.max(0, Math.min(1, (headerBottom - stageTop) / distance));
+    return { body, progress: progress * progress * (3 - 2 * progress) };
   });
-  for (const { cover, offset } of coverOffsets) {
-    if (offset === null) cover.style.removeProperty("--cover-offset");
-    else cover.style.setProperty("--cover-offset", offset);
+  for (const { body, progress } of coverProgress) {
+    if (progress === null) body.style.removeProperty("--cover-progress");
+    else {
+      const value = progress.toFixed(5);
+      if (body.style.getPropertyValue("--cover-progress") !== value) {
+        body.style.setProperty("--cover-progress", value);
+      }
+    }
   }
 }
 

@@ -1,4 +1,4 @@
-import "/_assets/portfolio-projects/home-projects.mjs?v=original-cover-scroll";
+import "/_assets/portfolio-projects/home-projects.mjs?v=uniform-page-gap";
 import "/_assets/home-featured-title.mjs";
 import "/_assets/liquid-cursor.mjs";
 import "/_assets/profile/profile.mjs";

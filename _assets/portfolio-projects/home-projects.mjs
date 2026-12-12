@@ -4,7 +4,7 @@ import { projects } from "./projects-data.mjs?v=project-intros-layout";
 import { projectPages } from "./project-pages.mjs";
 
 const sectionName = '[data-framer-name="Featured Works"]';
-const styles = "/_assets/portfolio-projects/projects.css?v=original-cover-scroll";
+const styles = "/_assets/portfolio-projects/projects.css?v=uniform-page-gap";
 let content;
 let workBar;
 let activeWork;
@@ -84,7 +84,7 @@ export function coverBounds({ slot, stage, bar, gutter, maxWidth = Infinity }) {
   const height = width * (slot.height / Math.max(1, slot.width));
   return {
     left: stage.left + gutter.left + (available - width) / 2, top, width,
-    stageHeight: top - stage.top + height + gutter.bottom,
+    stageHeight: top - stage.top + height,
   };
 }
 
@@ -130,7 +130,7 @@ function updateWorkNavigation() {
     for (const { imageLink, stage } of covers) {
       imageLink.style.removeProperty("transform");
       stage.style.removeProperty("--cover-fade");
-      stage.style.removeProperty("--cover-stage-floor");
+      stage.style.removeProperty("--cover-stage-height");
     }
     return;
   }
@@ -139,17 +139,17 @@ function updateWorkNavigation() {
   const sizes = covers.map(({ stage, slot, body }) => {
     const view = stage.getBoundingClientRect();
     const css = getComputedStyle(body);
-    const gutter = Object.fromEntries(["top", "right", "bottom", "left"].map((side) =>
+    const gutter = Object.fromEntries(["top", "right", "left"].map((side) =>
       [side, Number.parseFloat(css.getPropertyValue(`padding-${side}`)) || 0]));
     const localScale = stage.clientWidth ? stage.clientWidth / Math.max(1, view.width) : 1;
     const maxWidth = imageMax / localScale;
     const bounds = coverBounds({ slot: slot.getBoundingClientRect(), stage: view, bar: { bottom: view.top }, gutter, maxWidth });
-    return { gutter, localScale, maxWidth, floor: `${Math.ceil(bounds.stageHeight * localScale)}px` };
+    return { gutter, localScale, maxWidth, height: `${Math.ceil(bounds.stageHeight * localScale)}px` };
   });
   for (const [index, { stage }] of covers.entries()) {
-    const floor = sizes[index].floor;
-    if (stage.style.getPropertyValue("--cover-stage-floor") !== floor) {
-      stage.style.setProperty("--cover-stage-floor", floor);
+    const height = sizes[index].height;
+    if (stage.style.getPropertyValue("--cover-stage-height") !== height) {
+      stage.style.setProperty("--cover-stage-height", height);
     }
   }
 

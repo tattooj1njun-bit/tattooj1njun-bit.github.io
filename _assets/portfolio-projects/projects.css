@@ -197,7 +197,7 @@ a.portfolio-work-tab:focus-visible { outline: 2px solid currentColor; outline-of
   background: var(--work-chip);
   color: var(--work-secondary);
 }
-.portfolio-work-body { flex: 1; gap: 0; padding: var(--work-gutter); align-items: start; }
+.portfolio-work-body { flex: 1; gap: 0; padding: var(--work-gutter) var(--work-gutter) 0; align-items: start; }
 .portfolio-work-copy {
   display: grid;
   gap: 20px;
@@ -342,9 +342,10 @@ a.portfolio-work-tab:focus-visible { outline: 2px solid currentColor; outline-of
 .portfolio-cover-slot-full .portfolio-work-image img { object-fit: contain; }
 .portfolio-work-gallery {
   background: var(--work-paper);
-  padding: var(--work-gutter);
+  --work-page-gap: clamp(12px, 2.1vw, 32px);
+  padding: var(--work-page-gap) var(--work-gutter) var(--work-gutter);
   display: grid;
-  gap: clamp(12px, 2.1vw, 32px);
+  gap: var(--work-page-gap);
   scroll-margin-top: var(--work-nav-end);
   justify-items: center;
 }
@@ -373,8 +374,7 @@ a.portfolio-work-tab:focus-visible { outline: 2px solid currentColor; outline-of
   top: var(--work-nav-end);
   transition: top var(--portfolio-top-nav-transition, 0ms);
   z-index: 1;
-  height: max(calc(100vh - var(--portfolio-top-nav-height, 56px) - var(--work-bar-height, 40px)), var(--cover-stage-floor, 0px));
-  height: max(calc(100svh - var(--portfolio-top-nav-height, 56px) - var(--work-bar-height, 40px)), var(--cover-stage-floor, 0px));
+  height: var(--cover-stage-height, auto);
   box-sizing: border-box;
   overflow: hidden;
 }
@@ -453,8 +453,7 @@ a.portfolio-work-tab:focus-visible { outline: 2px solid currentColor; outline-of
 .portfolio-page-nav nav a:is(:hover, :focus-visible, [aria-current]) { background: #ffe430; }
 
 @media (max-width: 600px) {
-  .portfolio-work-body { padding-block-end: 12px; }
-  .portfolio-work-gallery { padding-block-start: 0; gap: 12px; }
+  .portfolio-work-gallery { --work-page-gap: 12px; }
 }
 
 :where(html[data-compact-locator]) .portfolio-page-nav {

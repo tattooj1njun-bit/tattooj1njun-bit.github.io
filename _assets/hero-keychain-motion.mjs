@@ -79,52 +79,6 @@ heroCopy.innerHTML = `
 `;
 
 const captionMotion = matchMedia("(prefers-reduced-motion: reduce)");
-const captionLabels = [...heroCopy.querySelectorAll("p")];
-let captionEntrance;
-let captionPending = true;
-let captionsInView = !("IntersectionObserver" in window);
-
-function finishCaptionEntrance() {
-  captionEntrance?.revert();
-  captionEntrance = undefined;
-}
-
-function playCaptionEntrance() {
-  if (!heroCopy.classList.contains("is-ready") || !captionsInView || !captionPending) return;
-  captionPending = false;
-  if (captionMotion.matches || heroCopy.closest("#main[data-portfolio-editing]")) return;
-
-  const visibleLabels = captionLabels.filter(label => !label.hasAttribute("data-portfolio-hidden"));
-  if (!visibleLabels.length) return;
-  captionEntrance = gsap.timeline({
-    onComplete() {
-      gsap.set(visibleLabels, { clearProps: "opacity,visibility,transform" });
-      captionEntrance = undefined;
-    },
-  });
-  captionEntrance.from(visibleLabels, {
-    autoAlpha: 0,
-    y: 8,
-    duration: 0.45,
-    ease: "power2.out",
-    stagger: 0.15,
-  });
-}
-
-function replayCaptionEntrance() {
-  finishCaptionEntrance();
-  captionPending = true;
-  playCaptionEntrance();
-}
-
-if ("IntersectionObserver" in window) {
-  new IntersectionObserver(([entry]) => {
-    captionsInView = entry.isIntersecting;
-    playCaptionEntrance();
-  }).observe(heroCopy);
-}
-captionMotion.addEventListener("change", finishCaptionEntrance);
-
 function prepareHeroCopy() {
   if (heroCopy.classList.contains("is-ready")) return;
   if (!document.documentElement.hasAttribute("data-portfolio-editor-ready") &&
@@ -133,7 +87,6 @@ function prepareHeroCopy() {
   requestAnimationFrame(() => requestAnimationFrame(() => {
     if (!heroCopy.isConnected || heroCopy.classList.contains("is-ready")) return;
     heroCopy.classList.add("is-ready");
-    playCaptionEntrance();
   }));
 }
 
@@ -315,6 +268,27 @@ function buildFooterContacts() {
   return nav;
 }
 
+let footerCopyPlayed = false;
+const footerCopyObserver = "IntersectionObserver" in window
+  ? new IntersectionObserver((entries, observer) => {
+    const entry = entries.find(item => item.isIntersecting && item.target.isConnected);
+    if (!entry || footerCopyPlayed) return;
+    if (entry.target.closest("#main[data-portfolio-editing]")) return;
+    footerCopyPlayed = true;
+    observer.disconnect();
+    if (captionMotion.matches) return;
+    const timeline = gsap.timeline();
+    timeline.fromTo(entry.target.children, { opacity: 0, y: 12 }, {
+      opacity: 1,
+      y: 0,
+      duration: 0.48,
+      ease: "power2.out",
+      stagger: 0.12,
+      clearProps: "opacity,transform",
+    });
+  }, { threshold: 0.25 })
+  : null;
+
 function mountFooter() {
   for (const footer of document.querySelectorAll("#footer ~ * .framer-egxgh1")) {
     const top = footer.querySelector(":scope > .framer-13vtovk");
@@ -328,7 +302,11 @@ function mountFooter() {
 
     // Framer can reuse the same footer DOM while swapping breakpoint classes.
     footer.querySelector(":scope > .keychain-motion-white")?.remove();
-    top.querySelector(":scope > .portfolio-footer-copy")?.remove();
+    const previousCopy = top.querySelector(":scope > .portfolio-footer-copy");
+    if (previousCopy) {
+      footerCopyObserver?.unobserve(previousCopy);
+      previousCopy.remove();
+    }
     bottom.querySelector(":scope > .portfolio-footer-contacts")?.remove();
     bottom.querySelector(":scope > .portfolio-footer-wordmark")?.remove();
 
@@ -340,6 +318,7 @@ function mountFooter() {
     skills.textContent = "具备需求发掘、业务分析、用户研究、设计落地、开发上线全流程能力";
     copy.append(roles, skills);
     top.append(copy);
+    if (!footerCopyPlayed) footerCopyObserver?.observe(copy);
 
     const keychain = footerAssembly.cloneNode(true);
     keychain.classList.add("keychain-motion-white");
@@ -470,7 +449,6 @@ window.addEventListener("portfolio:alternate-hero", (event) => {
   }
   stopKeychainCountdown();
   mountAlternateHero(hero);
-  replayCaptionEntrance();
   if (location.hash && location.hash !== "#home") history.replaceState(null, "", "#home");
   window.scrollTo({ top: 0, behavior: captionMotion.matches ? "instant" : "smooth" });
 });
@@ -509,9 +487,6 @@ mount();
 const main = document.querySelector("#main");
 if (main) {
   new MutationObserver(mount).observe(main, { childList: true, subtree: true });
-  new MutationObserver(finishCaptionEntrance).observe(main, {
-    attributes: true, attributeFilter: ["data-portfolio-editing"],
-  });
 }
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", prepareHeroCopy, { once: true });

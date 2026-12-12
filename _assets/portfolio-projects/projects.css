@@ -382,6 +382,18 @@ a.portfolio-work-tab:focus-visible { outline: 2px solid currentColor; outline-of
 .has-cover-scroll .portfolio-cover-stage .portfolio-work-body {
   overflow: visible;
 }
+.has-cover-scroll .portfolio-cover-stage .portfolio-work-heading {
+  position: relative;
+  border-bottom-color: transparent;
+}
+.has-cover-scroll .portfolio-cover-stage .portfolio-work-heading::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  pointer-events: none;
+  border-bottom: var(--work-rule);
+}
+.has-cover-scroll .portfolio-cover-stage .portfolio-work-heading::after,
 .has-cover-scroll .portfolio-cover-stage .portfolio-work-heading > *,
 .has-cover-scroll .portfolio-cover-stage .portfolio-work-copy {
   opacity: calc(1 - var(--cover-fade, 0));

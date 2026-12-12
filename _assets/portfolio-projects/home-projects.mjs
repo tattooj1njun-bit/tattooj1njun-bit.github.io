@@ -1,10 +1,9 @@
-import { gsap } from "../vendor/gsap-3.15.0/index.js";
 import { usesCompactDeviceLayout } from "../device-layout.mjs";
 import { projects } from "./projects-data.mjs?v=project-intros-layout";
 import { projectPages } from "./project-pages.mjs";
 
 const sectionName = '[data-framer-name="Featured Works"]';
-const styles = "/_assets/portfolio-projects/projects.css?v=uniform-page-gap";
+const styles = "/_assets/portfolio-projects/projects.css?v=footer-entrance";
 let content;
 let workBar;
 let activeWork;
@@ -13,24 +12,6 @@ const covers = [];
 const phoneLayout = matchMedia("(max-width: 600px)");
 let frame = 0;
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-const titleObserver = "IntersectionObserver" in window
-  ? new IntersectionObserver(entries => {
-    const titles = entries.filter(entry => entry.isIntersecting).map(entry => entry.target);
-    if (!titles.length) return;
-    for (const title of titles) titleObserver.unobserve(title);
-    if (reducedMotion.matches || content.closest("#main[data-portfolio-editing]")) return;
-    const timeline = gsap.timeline();
-    timeline.fromTo(titles, { opacity: 0, y: 12 }, {
-      opacity: 1,
-      y: 0,
-      duration: 0.48,
-      ease: "power2.out",
-      stagger: 0.12,
-      clearProps: "opacity,transform",
-    });
-  }, { threshold: 0.15 })
-  : null;
-
 function element(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -185,7 +166,6 @@ function card(project, index) {
   const heading = element("div", "portfolio-work-heading");
   const title = element("h2", "portfolio-work-title", project.title);
   title.id = `portfolio-work-title-${index + 1}`;
-  titleObserver?.observe(title);
   const metadata = element("div", "portfolio-work-meta");
   if (project.year) metadata.append(element("p", "", project.year));
   metadata.append(element("p", "", project.category), element("p", "portfolio-work-tags", project.tags));

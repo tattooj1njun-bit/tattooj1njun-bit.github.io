@@ -1,4 +1,5 @@
 import "./device-scrollbar.mjs";
+import { gsap } from "./vendor/gsap-3.15.0/index.js";
 import { bindHoverNavigation } from "./hero-hover-navigation.mjs";
 import { renderFooterWordmark } from "./footer-wordmark.mjs";
 
@@ -78,112 +79,61 @@ heroCopy.innerHTML = `
 `;
 
 const captionMotion = matchMedia("(prefers-reduced-motion: reduce)");
-const rollingCharacter = /[A-Za-z0-9\p{Script=Han}]/u;
+const captionLabels = [...heroCopy.querySelectorAll("p")];
+let captionEntrance;
+let captionPending = true;
+let captionsInView = !("IntersectionObserver" in window);
 
-function rollingText(source, pool, progress) {
-  const settled = Math.floor(source.length * progress);
-  return source.map((char, index) => {
-    if (index < settled || !rollingCharacter.test(char)) return char;
-    return pool[Math.floor(Math.random() * pool.length)];
-  }).join("");
+function finishCaptionEntrance() {
+  captionEntrance?.revert();
+  captionEntrance = undefined;
 }
 
-const captionControls = Array.from(heroCopy.children, (caption) => {
-  const label = caption.querySelector("p");
-  const overlay = document.createElement("span");
-  overlay.setAttribute("aria-hidden", "true");
-  caption.append(overlay);
-  let frame = 0;
-  let visible = false;
-  let pending = true;
-  let lastText = label.textContent;
+function playCaptionEntrance() {
+  if (!heroCopy.classList.contains("is-ready") || !captionsInView || !captionPending) return;
+  captionPending = false;
+  if (captionMotion.matches || heroCopy.closest("#main[data-portfolio-editing]")) return;
 
-  function stop() {
-    cancelAnimationFrame(frame);
-    frame = 0;
-    caption.classList.remove("is-scrambling");
-    overlay.textContent = "";
-  }
+  const visibleLabels = captionLabels.filter(label => !label.hasAttribute("data-portfolio-hidden"));
+  if (!visibleLabels.length) return;
+  captionEntrance = gsap.timeline({
+    onComplete() {
+      gsap.set(visibleLabels, { clearProps: "opacity,visibility,transform" });
+      captionEntrance = undefined;
+    },
+  });
+  captionEntrance.from(visibleLabels, {
+    autoAlpha: 0,
+    y: 8,
+    duration: 0.45,
+    ease: "power2.out",
+    stagger: 0.15,
+  });
+}
 
-  function update() {
-    const currentText = label.textContent;
-    if (lastText !== currentText) {
-      lastText = currentText;
-      pending = true;
-      stop();
-    }
-    const editing = caption.closest("#main[data-portfolio-editing]");
-    if (editing || !visible || label.hasAttribute("data-portfolio-hidden")) {
-      if (frame) pending = true;
-      stop();
-      return;
-    }
-    if (!pending || !heroCopy.classList.contains("is-ready") || captionMotion.matches) return;
-    pending = false;
+function replayCaptionEntrance() {
+  finishCaptionEntrance();
+  captionPending = true;
+  playCaptionEntrance();
+}
 
-    const source = Array.from(currentText);
-    const han = source.filter((character) => /\p{Script=Han}/u.test(character));
-    const alphabet = "abcdefghijklmnopqrstuvwxyz";
-    const start = performance.now();
-    let lastStep = -1;
-
-    function animate(now) {
-      const elapsed = now - start;
-      if (!caption.isConnected || label.textContent !== currentText || captionMotion.matches) {
-        stop();
-        return;
-      }
-      const step = Math.floor(Math.max(0, elapsed - 100) / 50);
-      const settled = Math.floor(step * 5 / 6);
-      if (settled >= source.length) {
-        stop();
-        return;
-      }
-      if (step !== lastStep) {
-        overlay.textContent = source.map((character, index) => {
-          if (index < settled || !rollingCharacter.test(character)) return character;
-          const pool = /\p{Script=Han}/u.test(character) ? han : alphabet;
-          return pool[Math.floor(Math.random() * pool.length)];
-        }).join("");
-        lastStep = step;
-        caption.classList.add("is-scrambling");
-      }
-      frame = requestAnimationFrame(animate);
-    }
-
-    frame = requestAnimationFrame(animate);
-  }
-
-  const textObserver = new MutationObserver(update);
-  textObserver.observe(label, { childList: true, characterData: true, subtree: true,
-    attributes: true, attributeFilter: ["data-portfolio-hidden"] });
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting && frame) pending = true;
-      visible = entry.isIntersecting;
-      update();
-    }).observe(caption);
-  } else {
-    visible = true;
-  }
-  function replay() {
-    stop();
-    pending = true;
-    update();
-  }
-
-  return { update, replay };
-});
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver(([entry]) => {
+    captionsInView = entry.isIntersecting;
+    playCaptionEntrance();
+  }).observe(heroCopy);
+}
+captionMotion.addEventListener("change", finishCaptionEntrance);
 
 function prepareHeroCopy() {
-  heroCopy.classList.remove("is-ready");
+  if (heroCopy.classList.contains("is-ready")) return;
   if (!document.documentElement.hasAttribute("data-portfolio-editor-ready") &&
       (document.readyState === "loading" || document.getElementById("portfolio-editor"))) return;
   // Let the editor apply saved changes to replacements inserted by Framer.
   requestAnimationFrame(() => requestAnimationFrame(() => {
-    if (!heroCopy.isConnected) return;
+    if (!heroCopy.isConnected || heroCopy.classList.contains("is-ready")) return;
     heroCopy.classList.add("is-ready");
-    captionControls.forEach(({ update }) => update());
+    playCaptionEntrance();
   }));
 }
 
@@ -510,7 +460,7 @@ window.addEventListener("portfolio:alternate-hero", (event) => {
   }
   stopKeychainCountdown();
   mountAlternateHero(hero);
-  captionControls.forEach(({ replay }) => replay());
+  replayCaptionEntrance();
   if (location.hash && location.hash !== "#home") history.replaceState(null, "", "#home");
   window.scrollTo({ top: 0, behavior: captionMotion.matches ? "instant" : "smooth" });
 });
@@ -549,7 +499,7 @@ mount();
 const main = document.querySelector("#main");
 if (main) {
   new MutationObserver(mount).observe(main, { childList: true, subtree: true });
-  new MutationObserver(() => captionControls.forEach(({ update }) => update())).observe(main, {
+  new MutationObserver(finishCaptionEntrance).observe(main, {
     attributes: true, attributeFilter: ["data-portfolio-editing"],
   });
 }

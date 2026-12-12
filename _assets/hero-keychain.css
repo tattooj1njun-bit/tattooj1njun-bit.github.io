@@ -286,17 +286,6 @@
 }
 .portfolio-hero-caption:last-child { text-align: right; }
 .portfolio-hero-caption p { margin: 0; }
-.portfolio-hero-caption > span {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  visibility: hidden;
-}
-.portfolio-hero-caption.is-scrambling > p { visibility: hidden; }
-.portfolio-hero-caption.is-scrambling > span { visibility: visible; }
-#main[data-portfolio-editing] .portfolio-hero-caption > p { visibility: visible; }
-#main[data-portfolio-editing] .portfolio-hero-caption > span { visibility: hidden; }
-
 @media (max-width: 700px) {
   .portfolio-hero-copy {
     top: clamp(70px, 15svh, 110px);

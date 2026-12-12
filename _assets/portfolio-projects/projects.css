@@ -212,6 +212,18 @@ a.portfolio-work-tab:focus-visible { outline: 2px solid currentColor; outline-of
   line-height: 1.75;
   color: var(--work-secondary);
 }
+@media (min-width: 1000px) {
+  .portfolio-work-body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    gap: var(--work-gutter);
+  }
+  .portfolio-work-copy { justify-self: start; }
+}
+@media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
+  .portfolio-work-image img {
+    transform: translateY(var(--cover-offset, 0%)) scale(1.06);
+  }
+}
 .portfolio-work-copy p { white-space: pre-line; }
 .portfolio-work-link { justify-self: start; color: var(--work-accent); }
 .portfolio-work-image,

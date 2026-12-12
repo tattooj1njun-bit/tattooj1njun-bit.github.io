@@ -1,14 +1,15 @@
 import { usesCompactDeviceLayout } from "../device-layout.mjs";
-import { projects } from "./projects-data.mjs?v=project-intros";
+import { projects } from "./projects-data.mjs?v=project-intros-layout";
 import { projectPages } from "./project-pages.mjs";
 
 const sectionName = '[data-framer-name="Featured Works"]';
-const styles = "/_assets/portfolio-projects/projects.css?v=project-intros";
+const styles = "/_assets/portfolio-projects/projects.css?v=project-intros-layout";
 let content;
 let workBar;
 let activeWork;
 let pageNavigator;
 const workCards = [];
+const coverMotion = matchMedia("(min-width: 1000px) and (prefers-reduced-motion: no-preference)");
 let frame = 0;
 
 function element(tag, className, text) {
@@ -82,6 +83,18 @@ function updateWorkNavigation() {
     }
   }
   updatePageNavigator(readingLine, current);
+  const coverOffsets = workCards.flatMap(work => {
+    const cover = work.querySelector(".portfolio-work-image");
+    if (!coverMotion.matches) return [{ cover, offset: null }];
+    const bounds = cover.getBoundingClientRect();
+    const progress = (window.innerHeight - bounds.top) / (window.innerHeight + bounds.height);
+    if (progress < 0 || progress > 1) return [];
+    return [{ cover, offset: `${((progress - .5) * 5).toFixed(2)}%` }];
+  });
+  for (const { cover, offset } of coverOffsets) {
+    if (offset === null) cover.style.removeProperty("--cover-offset");
+    else cover.style.setProperty("--cover-offset", offset);
+  }
 }
 
 function scheduleWorkNavigationUpdate() {
@@ -259,6 +272,7 @@ function initialize() {
   if (main) new MutationObserver(mount).observe(main, { childList: true, subtree: true });
   window.addEventListener("scroll", scheduleWorkNavigationUpdate, { passive: true });
   window.addEventListener("resize", scheduleWorkNavigationUpdate);
+  coverMotion.addEventListener("change", scheduleWorkNavigationUpdate);
   window.visualViewport?.addEventListener("resize", scheduleWorkNavigationUpdate);
   if (document.fonts) document.fonts.ready.then(scheduleWorkNavigationUpdate);
   if (typeof ResizeObserver !== "undefined") {

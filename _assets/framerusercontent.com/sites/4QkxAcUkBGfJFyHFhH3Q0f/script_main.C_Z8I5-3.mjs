@@ -1,4 +1,4 @@
-import "/_assets/portfolio-projects/home-projects.mjs?v=project-intros";
+import "/_assets/portfolio-projects/home-projects.mjs?v=project-intros-layout";
 import "/_assets/home-featured-title.mjs";
 import "/_assets/liquid-cursor.mjs";
 import "/_assets/profile/profile.mjs";

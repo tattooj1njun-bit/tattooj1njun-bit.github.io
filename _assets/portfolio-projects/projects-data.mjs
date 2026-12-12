@@ -24,7 +24,7 @@ export const projects = [
     "category": "产品定义与 UI 设计",
     "tags": "产品定位 / 品牌体系 / UI 设计",
     "year": "2025",
-    "summary": "围绕夜生活场景设计活动发现、地图选点、社区邀约和购票体验，并为夜猫建立品牌色彩、图形和界面组件体系。",
+    "summary": "夜猫是基于O2O整合能力的夜间娱乐生活平台，帮助热爱City Night Time Events的Z世代，一站式解决夜生活中找活动到定行程麻烦的痛点问题",
     "number": "02",
     "url": "/projects/night-cat",
     "preview": {
@@ -41,7 +41,7 @@ export const projects = [
     "category": "交互设计",
     "tags": "京东主站 / 举报流程 / 体验优化",
     "year": "2026",
-    "summary": "梳理京东主站的商品和店铺举报流程，优化入口触达、订单选择和提交环节，降低用户完成举报的操作成本。",
+    "summary": "京东 AI治理大模型建设遇到数据供给瓶颈:现有举报量与有效数据不足，难以支撑模型训练。项目希望通过举报流程迭代提升举报量，为Al治理提供更多数据供给，并以长期降低客服与治理团队的人力成本为业务目标",
     "number": "03",
     "url": "/projects/jd",
     "preview": {

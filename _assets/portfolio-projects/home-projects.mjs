@@ -1,9 +1,9 @@
 import { usesCompactDeviceLayout } from "../device-layout.mjs";
-import { projects } from "./projects-data.mjs";
+import { projects } from "./projects-data.mjs?v=project-intros";
 import { projectPages } from "./project-pages.mjs";
 
 const sectionName = '[data-framer-name="Featured Works"]';
-const styles = "/_assets/portfolio-projects/projects.css";
+const styles = "/_assets/portfolio-projects/projects.css?v=project-intros";
 let content;
 let workBar;
 let activeWork;

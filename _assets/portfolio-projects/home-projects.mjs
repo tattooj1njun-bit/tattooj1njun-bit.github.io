@@ -8,9 +8,7 @@ let content;
 let workBar;
 let activeWork;
 let pageNavigator;
-const covers = [];
-const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-const phoneLayout = matchMedia("(max-width: 600px)");
+const workCards = [];
 let frame = 0;
 
 function element(tag, className, text) {
@@ -59,29 +57,7 @@ function gallery(project, index) {
   return pages;
 }
 
-export function coverBounds({ slot, stage, bar, gutter, maxWidth = Infinity }) {
-  const available = Math.max(1, stage.width - gutter.left - gutter.right);
-  const width = Math.min(available, maxWidth);
-  const top = bar.bottom + gutter.top;
-  const height = width * (slot.height / Math.max(1, slot.width));
-  return {
-    left: stage.left + gutter.left + (available - width) / 2, top, width,
-    stageHeight: top - stage.top + height + gutter.bottom,
-  };
-}
-
-export function coverTransform({ slot, target, progress }) {
-  const t = Math.max(0, Math.min(1, progress));
-  const ease = t * t * (3 - 2 * t);
-  return {
-    x: (target.left - slot.left) * ease,
-    y: (target.top - slot.top) * ease,
-    scale: 1 + (target.width / Math.max(1, slot.width) - 1) * ease,
-    fade: Math.min(1, Math.max(0, (t - .18) / .36)),
-  };
-}
-
-function updateCovers() {
+function updateWorkNavigation() {
   frame = 0;
   if (!content?.isConnected) return;
   const bar = workBar.getBoundingClientRect();
@@ -94,7 +70,7 @@ function updateCovers() {
   }
   const readingLine = Math.max(headerBottom + 2, window.innerHeight * .36);
   let current = 0;
-  for (const [index, { work }] of covers.entries()) {
+  for (const [index, work] of workCards.entries()) {
     if (work.getBoundingClientRect().top <= readingLine) current = index;
   }
   if (current !== activeWork) {
@@ -106,55 +82,10 @@ function updateCovers() {
     }
   }
   updatePageNavigator(readingLine, current);
-  const enabled = !phoneLayout.matches && !reducedMotion.matches;
-  content.classList.toggle("has-cover-scroll", enabled);
-  if (!enabled) {
-    for (const { imageLink, stage } of covers) {
-      imageLink.style.removeProperty("transform");
-      stage.style.removeProperty("--cover-fade");
-      stage.style.removeProperty("--cover-stage-floor");
-    }
-    return;
-  }
-
-  const imageMax = Number.parseFloat(getComputedStyle(content).getPropertyValue("--portfolio-image-max")) || Infinity;
-  const sizes = covers.map(({ stage, slot, body }) => {
-    const view = stage.getBoundingClientRect();
-    const css = getComputedStyle(body);
-    const gutter = Object.fromEntries(["top", "right", "bottom", "left"].map((side) =>
-      [side, Number.parseFloat(css.getPropertyValue(`padding-${side}`)) || 0]));
-    const localScale = stage.clientWidth ? stage.clientWidth / Math.max(1, view.width) : 1;
-    const maxWidth = imageMax / localScale;
-    const bounds = coverBounds({ slot: slot.getBoundingClientRect(), stage: view, bar: { bottom: view.top }, gutter, maxWidth });
-    return { gutter, localScale, maxWidth, floor: `${Math.ceil(bounds.stageHeight * localScale)}px` };
-  });
-  for (const [index, { stage }] of covers.entries()) {
-    const floor = sizes[index].floor;
-    if (stage.style.getPropertyValue("--cover-stage-floor") !== floor) {
-      stage.style.setProperty("--cover-stage-floor", floor);
-    }
-  }
-
-  const positions = covers.map(({ runway, stage, slot, imageLink }, index) => {
-    const track = runway.getBoundingClientRect();
-    const view = stage.getBoundingClientRect();
-    const source = slot.getBoundingClientRect();
-    const { gutter, localScale, maxWidth } = sizes[index];
-    const target = coverBounds({ slot: source, stage: view, bar: { bottom: view.top }, gutter, maxWidth });
-    const travel = Math.max(1, track.height - view.height);
-    return {
-      stage, imageLink, localScale,
-      ...coverTransform({ slot: source, target, progress: (headerBottom - track.top) / travel }),
-    };
-  });
-  for (const { stage, imageLink, localScale, x, y, scale, fade } of positions) {
-    imageLink.style.transform = `translate3d(${(x * localScale).toFixed(3)}px, ${(y * localScale).toFixed(3)}px, 0) scale(${scale.toFixed(6)})`;
-    stage.style.setProperty("--cover-fade", String(fade));
-  }
 }
 
-function scheduleCoverUpdate() {
-  if (!frame) frame = requestAnimationFrame(updateCovers);
+function scheduleWorkNavigationUpdate() {
+  if (!frame) frame = requestAnimationFrame(updateWorkNavigation);
 }
 
 function card(project, index) {
@@ -196,7 +127,7 @@ function card(project, index) {
   spacer.hidden = true;
   stage.append(spacer, heading, body);
   runway.append(stage);
-  covers.push({ work, runway, stage, body, slot, imageLink });
+  workCards.push(work);
   work.append(runway, gallery(project, index));
   return work;
 }
@@ -205,7 +136,7 @@ function buildWorkBar() {
   const bar = element("nav", "portfolio-work-bar");
   bar.setAttribute("aria-label", "项目导航");
   bar.addEventListener("transitionend", (event) => {
-    if (event.target === bar && event.propertyName === "top") scheduleCoverUpdate();
+    if (event.target === bar && event.propertyName === "top") scheduleWorkNavigationUpdate();
   });
   for (const [index, project] of projects.entries()) {
     const title = `${project.number} ${project.label}`;
@@ -313,7 +244,7 @@ function mount() {
   }
   pageNavigator ??= buildPageNavigator();
   slot.append(content);
-  scheduleCoverUpdate();
+  scheduleWorkNavigationUpdate();
   if (/^#work-[1-3](?:-pages)?$/.test(location.hash)) {
     const requested = location.hash.slice(1);
     requestAnimationFrame(() => {
@@ -326,14 +257,12 @@ function initialize() {
   mount();
   const main = document.getElementById("main");
   if (main) new MutationObserver(mount).observe(main, { childList: true, subtree: true });
-  window.addEventListener("scroll", scheduleCoverUpdate, { passive: true });
-  window.addEventListener("resize", scheduleCoverUpdate);
-  window.visualViewport?.addEventListener("resize", scheduleCoverUpdate);
-  if (reducedMotion.addEventListener) reducedMotion.addEventListener("change", scheduleCoverUpdate);
-  else reducedMotion.addListener?.(scheduleCoverUpdate);
-  if (document.fonts) document.fonts.ready.then(scheduleCoverUpdate);
+  window.addEventListener("scroll", scheduleWorkNavigationUpdate, { passive: true });
+  window.addEventListener("resize", scheduleWorkNavigationUpdate);
+  window.visualViewport?.addEventListener("resize", scheduleWorkNavigationUpdate);
+  if (document.fonts) document.fonts.ready.then(scheduleWorkNavigationUpdate);
   if (typeof ResizeObserver !== "undefined") {
-    const resize = new ResizeObserver(scheduleCoverUpdate);
+    const resize = new ResizeObserver(scheduleWorkNavigationUpdate);
     if (main) resize.observe(main);
   }
 

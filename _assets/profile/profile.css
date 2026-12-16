@@ -122,6 +122,9 @@
   gap: 8px;
   align-items: baseline;
 }
+.profile-experience-row > :first-child {
+  font-size: clamp(14px, 2.15cqw, 22px);
+}
 .profile-experience-row > :last-child {
   text-align: right;
   font-variant-numeric: tabular-nums;

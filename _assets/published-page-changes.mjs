@@ -33,7 +33,7 @@ export const publishedChanges = {
       "moveY": 40
     },
     "#main > :nth-child(1 of div:not([data-portfolio-spacer])) > :nth-child(3 of div:not([data-portfolio-spacer])) > :nth-child(1 of div:not([data-portfolio-spacer])) > :nth-child(6 of div:not([data-portfolio-spacer])) > :nth-child(2 of div:not([data-portfolio-spacer])) > :nth-child(1 of p:not([data-portfolio-spacer]))": {
-      "text": "具备需求发掘/业务分析/用户研究/设计落地/Vibe Coding开发上线能力的 AI全栈设计师一枚"
+      "text": "具备需求发掘/业务分析/用户研究/设计落地/Vibe Coding开发上线能力的 设计师一枚"
     },
     "#main > :nth-child(1 of div:not([data-portfolio-spacer])) > :nth-child(3 of div:not([data-portfolio-spacer])) > :nth-child(1 of div:not([data-portfolio-spacer])) > :nth-child(6 of div:not([data-portfolio-spacer])) > :nth-child(1 of div:not([data-portfolio-spacer])) > :nth-child(1 of p:not([data-portfolio-spacer]))": {
       "text": "求职岗位：AI产品设计 / UX设计 / UI设计 / 交互设计 / AI产品经理"

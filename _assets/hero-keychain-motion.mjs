@@ -74,11 +74,50 @@ heroCopy.innerHTML = `
     <p>AI产品设计 / UX设计 / UI设计 / 交互设计 / AI产品经理</p>
   </div>
   <div class="portfolio-hero-caption">
-    <p>具备需求发掘、业务分析、用户研究、设计落地、开发上线全流程能力</p>
+    <p>具备需求发掘/业务分析/用户研究/设计落地/Vibe Coding开发上线能力的 设计师一枚</p>
   </div>
 `;
 
 const captionMotion = matchMedia("(prefers-reduced-motion: reduce)");
+let cancelCaptionRoll = () => {};
+function rollHeroCopy() {
+  cancelCaptionRoll();
+  if (captionMotion.matches || !heroCopy.classList.contains("is-ready") ||
+      heroCopy.closest("#main[data-portfolio-editing]")) return;
+
+  const captions = [...heroCopy.querySelectorAll("p:not([data-portfolio-hidden])")].map(label => {
+    const overlay = document.createElement("p");
+    overlay.className = "caption-roll";
+    overlay.setAttribute("aria-hidden", "true");
+    const source = Array.from(label.textContent);
+    const pool = source.filter(char => rollingCharacter.test(char));
+    label.after(overlay);
+    label.style.opacity = "0";
+    return { label, overlay, source, pool };
+  });
+  const start = performance.now();
+  let frame;
+  cancelCaptionRoll = () => {
+    cancelAnimationFrame(frame);
+    for (const { label, overlay } of captions) {
+      label.style.removeProperty("opacity");
+      overlay.remove();
+    }
+  };
+  function tick(now) {
+    const elapsed = now - start;
+    if (elapsed >= 720 || captionMotion.matches || !heroCopy.isConnected) {
+      cancelCaptionRoll();
+      return;
+    }
+    for (const { overlay, source, pool } of captions) {
+      overlay.textContent = rollingText(source, pool, Math.min(1, elapsed / 720));
+    }
+    frame = requestAnimationFrame(tick);
+  }
+  tick(start);
+}
+
 function prepareHeroCopy() {
   if (heroCopy.classList.contains("is-ready")) return;
   if (!document.documentElement.hasAttribute("data-portfolio-editor-ready") &&
@@ -87,6 +126,7 @@ function prepareHeroCopy() {
   requestAnimationFrame(() => requestAnimationFrame(() => {
     if (!heroCopy.isConnected || heroCopy.classList.contains("is-ready")) return;
     heroCopy.classList.add("is-ready");
+    rollHeroCopy();
   }));
 }
 
@@ -445,10 +485,11 @@ window.addEventListener("portfolio:alternate-hero", (event) => {
     alternateHero.className = "portfolio-alternate-hero";
     alternateHero.title = "文件夹版创意首页";
     alternateHero.setAttribute("scrolling", "no");
-    alternateHero.src = "/creative-home";
+    alternateHero.src = "/creative-home/?v=hero-first-paint";
   }
   stopKeychainCountdown();
   mountAlternateHero(hero);
+  rollHeroCopy();
   if (location.hash && location.hash !== "#home") history.replaceState(null, "", "#home");
   window.scrollTo({ top: 0, behavior: captionMotion.matches ? "instant" : "smooth" });
 });

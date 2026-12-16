@@ -243,6 +243,7 @@
   </script>
   <script type="module" src="/creative-home/assets/folder-home-projects.js?v=7"></script>
   <script type="module" src="/_assets/liquid-cursor.mjs?v=shared-pointer"></script>
+  <style>#folder-root:not([data-personalized]) { opacity: 0; }</style>
 </head>
 <body>
 <div id="main"><div id="folder-root"></div></div><script type="module">
@@ -312,6 +313,7 @@
       }
     }
     bindHoverNavigation(cards, embedded ? window.parent : window);
+    root.setAttribute("data-personalized", "");
     return true;
   }
   if (!personalizeFolder()) {

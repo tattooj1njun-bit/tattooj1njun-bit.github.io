@@ -1,6 +1,6 @@
 import "/_assets/device-scrollbar.mjs";
 import { editElement } from "/_assets/portfolio-page-changes.mjs";
-import { publishedChanges } from "/_assets/published-page-changes.mjs";
+import { publishedChanges } from "/_assets/published-page-changes.mjs?v=hero-first-paint";
 
 const folderPrefix = "@folder ";
 const page = location.pathname.replace(/\/$/, "") || "/";

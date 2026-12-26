@@ -9,7 +9,6 @@
   <link rel="stylesheet" href="/creative-home/assets/styles-lN44p5Gi.css">
   <link rel="stylesheet" href="/creative-home/assets/project-room-clean-BrzDFMDY.css">
   <style>
-    :root { --countdown-track: rgb(35 35 35 / 20%); }
     html, body { margin: 0; overflow: hidden; }
     #folder-root > main > :not(.folder-home-page) { display: none; }
     #intro .folder-card-project-cover .folder-card-text { display: none; }
@@ -20,7 +19,7 @@
       padding-block: 2px 0;
       white-space: nowrap;
     }
-    #intro { --folder-card-width: clamp(80px, 29vw, 176px); }
+    #intro { --folder-card-width: clamp(80px, 30vw, 192px); }
     #intro .folder-card-project-cover { border-radius: 14px; }
     #intro .folder-card-project-cover .folder-card-surface {
       background: linear-gradient(155deg, var(--card-color), #fff 140%);
@@ -306,11 +305,12 @@
 
     const cards = [...root.querySelectorAll(".folder-card-project-cover")];
     const embedded = window.frameElement?.classList.contains("portfolio-alternate-hero");
-    if (embedded) {
-      for (const [index, { id }] of projects.entries()) {
-        const card = cards.find((link) => link.hash === `#project-${id}`);
-        if (card) card.href = `/#work-${index + 1}`;
-      }
+    const tips = { tomato: "字节产品设计作品", "night-cat": "夜猫", jd: "京东交互作品" };
+    for (const [index, { id }] of projects.entries()) {
+      const card = cards.find((link) => link.hash === `#project-${id}`);
+      if (!card) continue;
+      if (tips[id]) card.setAttribute("aria-label", tips[id]);
+      if (embedded) card.href = `/#work-${index + 1}`;
     }
     bindHoverNavigation(cards, embedded ? window.parent : window);
     root.setAttribute("data-personalized", "");

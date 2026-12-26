@@ -1,25 +1,20 @@
 export function bindHoverNavigation(links, destinationWindow = window) {
   const prompt = document.createElement("div");
-  prompt.className = "keychain-countdown";
+  prompt.className = "keychain-hover-tip";
   prompt.hidden = true;
   prompt.setAttribute("aria-hidden", "true");
 
-  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  const delay = 3000;
-  let frame = 0;
-  let hoveredLink;
-  let pointerX;
-  let pointerY;
+  const tip = document.createElement("span");
+  tip.className = "keychain-tip";
+  prompt.append(tip);
 
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   function stop() {
-    cancelAnimationFrame(frame);
-    hoveredLink = null;
     prompt.hidden = true;
   }
 
   function trackPointer(event) {
-    pointerX = event.clientX;
-    pointerY = event.clientY;
+    prompt.style.translate = event.clientX + "px " + event.clientY + "px";
   }
 
   for (const link of links) {
@@ -29,25 +24,9 @@ export function bindHoverNavigation(links, destinationWindow = window) {
       if (event.pointerType !== "mouse" || isEditing()) return;
       stop();
       trackPointer(event);
-      hoveredLink = link;
       document.body.append(prompt);
-      prompt.hidden = false;
-      const start = performance.now();
-
-      function update(now) {
-        if (hoveredLink !== link || document.hidden || !link.matches(":hover") ||
-            !link.contains(document.elementFromPoint(pointerX, pointerY)) || isEditing()) {
-          stop();
-          return;
-        }
-        const elapsed = now - start;
-        prompt.style.translate = `${pointerX}px ${pointerY}px`;
-        prompt.style.setProperty("--countdown-progress", `${Math.min(1, elapsed / delay)}turn`);
-        if (elapsed < delay) frame = requestAnimationFrame(update);
-        else link.click();
-      }
-
-      update(start);
+      tip.textContent = link.getAttribute("aria-label") || "";
+      prompt.hidden = !tip.textContent;
     });
     link.addEventListener("pointerleave", stop);
     link.addEventListener("click", (event) => {
@@ -63,6 +42,7 @@ export function bindHoverNavigation(links, destinationWindow = window) {
   }
 
   window.addEventListener("blur", stop);
+  window.addEventListener("scroll", stop, true);
   document.addEventListener("visibilitychange", stop);
   return stop;
 }

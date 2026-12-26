@@ -49,9 +49,9 @@ function bindKeychainMotion(keychain) {
 const footerAssembly = assembly.cloneNode(true);
 
 const keychainDestinations = {
-  left: ["#work-1", "是否查看 bytedance 产品设计作品？"],
-  center: ["#about", "查看关于我"],
-  right: ["#work-3", "是否查看京东交互作品？"],
+  left: ["#work-1", "字节产品设计作品"],
+  center: ["#about", "简历"],
+  right: ["#work-3", "京东交互作品"],
 };
 
 const keychainLinks = Array.from(assembly.querySelectorAll(".keychain-hit"), (hit) => {
@@ -64,7 +64,7 @@ const keychainLinks = Array.from(assembly.querySelectorAll(".keychain-hit"), (hi
   hit.replaceWith(link);
   return link;
 });
-const stopKeychainCountdown = bindHoverNavigation(keychainLinks);
+const hideKeychainTip = bindHoverNavigation(keychainLinks);
 bindKeychainMotion(assembly);
 
 const heroCopy = document.createElement("div");
@@ -487,7 +487,7 @@ window.addEventListener("portfolio:alternate-hero", (event) => {
     alternateHero.setAttribute("scrolling", "no");
     alternateHero.src = "/creative-home/?v=hero-first-paint";
   }
-  stopKeychainCountdown();
+  hideKeychainTip();
   mountAlternateHero(hero);
   rollHeroCopy();
   if (location.hash && location.hash !== "#home") history.replaceState(null, "", "#home");
@@ -517,6 +517,10 @@ function mount() {
   }
   if (hero) {
     document.title = "© Xiaojun Jin — Career Portfolio";
+    const scrollLabel = hero.querySelector(".framer-1j8zwmn .framer-1fzumwy p");
+    if (scrollLabel?.textContent.trim().toLowerCase() === "scroll down") {
+      scrollLabel.textContent = "下滑查看简历和作品";
+    }
     mountAlternateHero(hero);
   }
   const home = hero?.closest(".framer-GMPNX");

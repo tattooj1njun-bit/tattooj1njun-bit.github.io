@@ -55,7 +55,7 @@ export const publishedChanges = {
       "text": "AI 全栈设计师 金晓俊 WORKS"
     },
     "#main > :nth-child(1 of div:not([data-portfolio-spacer])) > :nth-child(3 of div:not([data-portfolio-spacer])) > :nth-child(2 of div:not([data-portfolio-spacer])) > :nth-child(1 of div:not([data-portfolio-spacer])) > :nth-child(1 of section:not([data-portfolio-spacer])) > :nth-child(4 of div:not([data-portfolio-spacer])) > :nth-child(1 of div:not([data-portfolio-spacer])) > :nth-child(1 of p:not([data-portfolio-spacer]))": {
-      "text": "具备需求发掘-交互定义-设计落地-开发上线能力的 AI 全栈设计师"
+      "text": "累计参与 10+ 款产品设计，具备需求发掘-交互定义-设计落地-开发上线能力的 AI 全栈设计师"
     },
     "#main > :nth-child(1 of div:not([data-portfolio-spacer])) > :nth-child(3 of div:not([data-portfolio-spacer])) > :nth-child(2 of div:not([data-portfolio-spacer])) > :nth-child(2 of div:not([data-portfolio-spacer])) > :nth-child(1 of section:not([data-portfolio-spacer])) > :nth-child(1 of nav:not([data-portfolio-spacer])) > :nth-child(2 of a:not([data-portfolio-spacer])) > :nth-child(1 of span:not([data-portfolio-spacer]))": {
       "text": "02 夜猫 · 产品定义 与 UI 设计"
@@ -75,9 +75,6 @@ export const publishedChanges = {
   "/resume": {
     "#main > :nth-child(1 of div:not([data-portfolio-spacer])) > :nth-child(1 of div:not([data-portfolio-spacer])) > :nth-child(2 of section:not([data-portfolio-spacer])) > :nth-child(3 of p:not([data-portfolio-spacer]))": {
       "text": "能将用户研究及定量、定性数据分析融入设计过程，独立完成从需求洞察、信息架构、交互链路到视觉呈现、设计交付、开发上线与落地验收的全流程工作。"
-    },
-    "#main > :nth-child(1 of div:not([data-portfolio-spacer])) > :nth-child(1 of div:not([data-portfolio-spacer])) > :nth-child(1 of section:not([data-portfolio-spacer])) > :nth-child(1 of ol:not([data-portfolio-spacer])) > :nth-child(1 of li:not([data-portfolio-spacer]))": {
-      "text": "深度理解LLM技术原理，具备需求发掘–交互定义–设计产出–Coding交付落地的全流程能力。"
     }
   }
 };

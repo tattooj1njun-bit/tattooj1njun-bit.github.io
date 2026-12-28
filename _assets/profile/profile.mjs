@@ -30,16 +30,17 @@ function buildProfile() {
     <div class="profile-copy">
       <div class="profile-intro">
         <h2 id="portfolio-profile-name">金晓俊</h2>
-        <p>具备需求挖掘-业务分析-用户研究-设计落地-开发上线能力的全栈设计师</p>
+        <p>累计参与 10+ 款产品设计，具备需求挖掘、业务分析、用户研究、设计落地及开发上线能力</p>
       </div>
       <div class="profile-disciplines">
-        <p class="profile-discipline">意向岗位：AI产品设计 / UX设计 / UI设计 / 交互设计 / AI产品经理</p>
+        <p class="profile-discipline">意向岗位：AI产品设计 / AI交互设计 / UX设计 / UI设计 / AI产品经理</p>
       </div>
       <div class="profile-summary">
-        <p class="profile-experience-title">实习经历</p>
+        <p class="profile-experience-title">5 段实习经历</p>
+        <div class="profile-experience-row"><p>Muse AI | AI Native 交互设计师</p><p>2026.11-至今</p></div>
         <div class="profile-experience-row"><p>字节跳动 | 产品设计师</p><p>2026.06-2026.10</p></div>
-        <div class="profile-experience-row"><p>京东 | UX设计师</p><p>2026.01-2026.05</p></div>
-        <div class="profile-experience-row"><p>映宇宙集团 | UI设计师</p><p>2025.11-2026.01</p></div>
+        <div class="profile-experience-row"><p>京东 | UX设计师</p><p>2026.02-2026.05</p></div>
+        <div class="profile-experience-row"><p>映宇宙集团 | UI设计师</p><p>2025.11-2026.02</p></div>
         <div class="profile-experience-row"><p>Funplus | UI设计师</p><p>2025.08-2025.11</p></div>
       </div>
     </div>

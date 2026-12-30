@@ -576,3 +576,32 @@ a.keychain-hit:focus-visible {
   }
   & .portfolio-work-tab:not(.is-current) { color: #514f49; }
 }
+
+/* Reserve space for both text blocks before sizing the animated keychain. */
+#main [data-portfolio-footer] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(110px, 1fr) auto;
+  box-sizing: border-box;
+  height: calc(100dvh - var(--portfolio-top-nav-height, 56px)) !important;
+  min-height: min-content;
+  gap: clamp(8px, 2dvh, 24px);
+  padding-top: clamp(12px, 3dvh, 36px);
+}
+#main [data-portfolio-footer] > .framer-13vtovk {
+  padding-block: 0;
+}
+#main [data-portfolio-footer] > .keychain-motion-white {
+  place-self: center;
+  margin: 0;
+  width: auto;
+  height: 100%;
+  max-height: min(54vw, 540px);
+}
+#main [data-portfolio-footer] > .framer-rg16bn {
+  padding-block: 0 max(12px, env(safe-area-inset-bottom));
+  gap: 8px;
+}
+[data-portfolio-footer] .portfolio-footer-wordmark {
+  font-size: min(5.6vw, 9dvh, 144px);
+}

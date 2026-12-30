@@ -1,3 +1,4 @@
+import { enableImageViewer } from "./image-viewer.mjs";
 import { usesCompactDeviceLayout } from "../device-layout.mjs";
 import { projects } from "./projects-data.mjs?v=project-intros-layout";
 import { projectPages } from "./project-pages.mjs";
@@ -197,6 +198,7 @@ function card(project, index) {
   runway.append(stage);
   covers.push({ work, runway, stage, body, slot, imageLink });
   work.append(runway, gallery(project, index));
+  enableImageViewer(work, projectPages[project.id]);
   return work;
 }
 
@@ -321,9 +323,34 @@ function mount() {
   }
 }
 
+// A direct link can resolve before the long galleries have entered the layout.
+function followContactLink(main) {
+  const controller = new AbortController();
+  const stop = () => controller.abort();
+  const align = () => {
+    if (location.search !== "?contact=jd") return stop();
+    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" });
+  };
+  // Framer can restore its original anchor after the last resize.
+  const checks = [100, 400, 900, 1500].map(delay => setTimeout(align, delay));
+  const observer = new ResizeObserver(align);
+  observer.observe(main);
+  const timeout = setTimeout(stop, 1800);
+  controller.signal.addEventListener("abort", () => {
+    if (location.search === "?contact=jd") history.replaceState(history.state, "", "/#footer");
+    observer.disconnect();
+    checks.forEach(clearTimeout);
+    clearTimeout(timeout);
+  });
+  for (const type of ["wheel", "touchstart", "keydown", "pointerdown", "hashchange"]) {
+    window.addEventListener(type, stop, { passive: true, capture: true, signal: controller.signal });
+  }
+}
+
 function initialize() {
   mount();
   const main = document.getElementById("main");
+  if (main && location.search === "?contact=jd") followContactLink(main);
   if (main) new MutationObserver(mount).observe(main, { childList: true, subtree: true });
   window.addEventListener("scroll", scheduleWorkNavigationUpdate, { passive: true });
   window.addEventListener("resize", scheduleWorkNavigationUpdate);

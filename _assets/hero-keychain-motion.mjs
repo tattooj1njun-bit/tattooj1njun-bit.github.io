@@ -67,11 +67,12 @@ const keychainLinks = Array.from(assembly.querySelectorAll(".keychain-hit"), (hi
 const hideKeychainTip = bindHoverNavigation(keychainLinks);
 bindKeychainMotion(assembly);
 
+const portfolioRoles = "AI交互设计 / 产品设计 / UX设计 / UI设计 / AI产品经理";
 const heroCopy = document.createElement("div");
 heroCopy.className = "portfolio-hero-copy";
 heroCopy.innerHTML = `
   <div class="portfolio-hero-caption">
-    <p>AI产品设计 / UX设计 / UI设计 / 交互设计 / AI产品经理</p>
+    <p>求职岗位：${portfolioRoles}</p>
   </div>
   <div class="portfolio-hero-caption">
     <p>具备需求发掘/业务分析/用户研究/设计落地/Vibe Coding开发上线能力的 设计师一枚</p>
@@ -353,7 +354,7 @@ function mountFooter() {
     const copy = document.createElement("div");
     copy.className = "portfolio-footer-copy";
     const roles = document.createElement("p");
-    roles.textContent = "AI产品设计 / UX设计 / UI设计 / 交互设计 / AI产品经理";
+    roles.textContent = portfolioRoles;
     const skills = document.createElement("p");
     skills.textContent = "具备需求发掘、业务分析、用户研究、设计落地、开发上线全流程能力";
     copy.append(roles, skills);
